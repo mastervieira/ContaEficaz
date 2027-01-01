@@ -1,0 +1,1 @@
+"""Fixtures partilhadas pelos testes."""

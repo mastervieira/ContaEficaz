@@ -1,0 +1,105 @@
+[project]
+name = "contaeficaz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mastervieira" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "alembic>=1.20.1",
+    "loguru>=0.8.0",
+    "pydantic>=2.14.4",
+    "pyside6>=6.12.1",
+    "sqlalchemy>=2.1.10",
+]
+
+[project.scripts]
+contaeficaz = "contaeficaz.bootstrap:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-qt>=4.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py315"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "ANN", "B", "BLE", "DTZ", "T20", "S", "G",
+    "PL", "C90", "TRY", "RET", "SIM", "RUF", "A", "C4", "PTH", "PERF", "PIE",
+    "SLF", "ERA",
+]
+ignore = ["TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-statements = 50
+
+[tool.mypy]
+strict = true
+python_version = "3.15"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+filterwarnings = ["error"]
+qt_api = "pyside6"
+
+[tool.importlinter]
+root_package = "contaeficaz"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "As camadas apontam para dentro"
+type = "layers"
+layers = [
+    "contaeficaz.bootstrap",
+    "contaeficaz.presentation | contaeficaz.infrastructure",
+    "contaeficaz.application",
+    "contaeficaz.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "O domínio só usa a biblioteca padrão"
+type = "forbidden"
+source_modules = ["contaeficaz.domain"]
+forbidden_modules = ["PySide6", "sqlalchemy", "pydantic", "loguru"]
+
+[[tool.importlinter.contracts]]
+name = "A aplicação não conhece Qt nem SQLAlchemy"
+type = "forbidden"
+source_modules = ["contaeficaz.application"]
+forbidden_modules = ["PySide6", "sqlalchemy"]
+
+[[tool.importlinter.contracts]]
+name = "A interface não conhece SQLAlchemy"
+type = "forbidden"
+source_modules = ["contaeficaz.presentation"]
+forbidden_modules = ["sqlalchemy"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "A infraestrutura não conhece Qt"
+type = "forbidden"
+source_modules = ["contaeficaz.infrastructure"]
+forbidden_modules = ["PySide6"]
