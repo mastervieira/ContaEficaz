@@ -8,7 +8,6 @@ from contaeficaz.domain.money import round_money
 @pytest.mark.parametrize(
     ("value, expected"),
     [
-        ("0.125", "0.13"),
         ("0.125", "0.13"),  # meio cêntimo exato
         ("0.1249", "0.12"),  # logo abaixo do meio cêntimo
         ("0", "0"),  # zero

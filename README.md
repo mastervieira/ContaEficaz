@@ -13,7 +13,7 @@ Python 3.15, PySide6, SQLAlchemy e SQLite, com Clean Architecture.
 
 Precisa do [uv](https://docs.astral.sh/uv/) e do `make`.
 
-uv sync
-make check
+    uv sync
+    make check
 
 
